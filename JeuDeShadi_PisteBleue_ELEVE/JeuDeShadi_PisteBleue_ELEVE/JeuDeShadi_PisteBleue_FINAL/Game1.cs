@@ -219,8 +219,12 @@ namespace JeuDeShadi
             // TODO ÉLÈVE :
             // Construisez une condition qui vérifie que x et y sont tous les deux
             // des indices valides du tableau. Vous pouvez utiliser &&.
+            // Size 9x9
 
-            return false;
+            if((x >= 0 && x <= 9) && (y >= 0 && y <= 9))
+                return true;
+            else
+                return false;
         }
 
         /// <summary>
@@ -254,6 +258,18 @@ namespace JeuDeShadi
             // Lorsqu'une case contient un pion de joueurCourant :
             // - appelez MarquerPionTrouvePourTest(x, y) ;
             // - appelez GenererCoupsPourPion(x, y).
+
+            for (int i = 0; i <= 9; i++)
+            {
+                for(int j = 0; j <= 9; j++)
+                {
+                    if(joueurCourant == BLANC) 
+                    {
+                        MarquerPionTrouvePourTest(i,j);
+                    }
+                }
+            }
+
 
 
             TerminerRechercheCoups();
