@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -194,7 +195,12 @@ namespace JeuDeShadi
             // - si couleur vaut BLANC, retourner -1 ;
             // - sinon, retourner +1.
             // Utilisez if / else et return.
-            return 0;
+
+            // Blanc est equivalent a 1
+            if (couleur == BLANC)
+                return -1;
+            else
+                return +1;
         }
 
         /// <summary>
@@ -213,6 +219,7 @@ namespace JeuDeShadi
             // TODO ÉLÈVE :
             // Construisez une condition qui vérifie que x et y sont tous les deux
             // des indices valides du tableau. Vous pouvez utiliser &&.
+
             return false;
         }
 
