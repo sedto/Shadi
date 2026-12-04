@@ -219,7 +219,6 @@ namespace JeuDeShadi
             // TODO ÉLÈVE :
             // Construisez une condition qui vérifie que x et y sont tous les deux
             // des indices valides du tableau. Vous pouvez utiliser &&.
-            // Size 9x9
 
             if((x >= 0 && x < TailleGrille) && (y >= 0 && y < TailleGrille))
                 return true;
@@ -270,9 +269,6 @@ namespace JeuDeShadi
                     }
                 }
             }
-
-
-
             TerminerRechercheCoups();
         }
 
@@ -324,11 +320,9 @@ namespace JeuDeShadi
 
             for (int i = 0; i < decalagesX.Length; i++)
             {
-                // Case en diagonale vers l'avant (gauche puis droite)
                 int xArrivee = x + decalagesX[i];
                 int yArrivee = y + avant;
 
-                // DansLesLimites d'abord, sinon plateauDeJeu[...] plante hors du tableau
                 if (DansLesLimites(xArrivee, yArrivee) && plateauDeJeu[xArrivee, yArrivee] == VIDE)
                 {
                     AjouterDeplacement(x, y, xArrivee, yArrivee);
@@ -354,11 +348,8 @@ namespace JeuDeShadi
             {
                 for (int j = 0; j < directionsY.Length; j++)
                 {
-                    // Case du pion à manger (juste à côté en diagonale)
                     int xMilieu = x + decalagesX[i];
                     int yMilieu = y + directionsY[j];
-
-                    // Case où le pion atterrit (deux cases plus loin)
                     int xArrivee = x + 2 * decalagesX[i];
                     int yArrivee = y + 2 * directionsY[j];
 
@@ -411,7 +402,6 @@ namespace JeuDeShadi
             //
             // À vous de déterminer l'ordre des traitements et les calculs utiles.
 
-            // On mémorise la couleur AVANT de vider la case de départ
             int couleurPion = plateauDeJeu[xDepart, yDepart];
 
             plateauDeJeu[xDepart, yDepart] = VIDE;
@@ -419,13 +409,11 @@ namespace JeuDeShadi
 
             if (estUnePrise)
             {
-                // Le pion mangé est pile au milieu entre le départ et l'arrivée
                 int xMilieu = (xDepart + xArrivee) / 2;
                 int yMilieu = (yDepart + yArrivee) / 2;
                 plateauDeJeu[xMilieu, yMilieu] = VIDE;
             }
 
-            // Blanc gagne en atteignant la ligne 0, Noir la dernière ligne
             bool blancGagne = couleurPion == BLANC && yArrivee == 0;
             bool noirGagne = couleurPion == NOIR && yArrivee == TailleGrille - 1;
 
